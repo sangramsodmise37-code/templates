@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume Generator | Create Your CV in Minutes</title>
+    <meta name="description" content="Generate professional resumes for Engineering and Medical fields instantly. Free, easy-to-use resume builder with PDF download.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">📄</span>
+                <span class="logo-text">ResumeBuilder</span>
+            </div>
+            <nav class="nav">
+                <a href="#generator" class="nav-link active">Generator</a>
+                <a href="#templates" class="nav-link">Templates</a>
+                <a href="#tips" class="nav-link">Tips</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Create Your Professional Resume in Minutes</h1>
+            <p class="hero-subtitle">Choose your field, fill in your details, and download a beautiful resume instantly</p>
+            <div class="hero-badges">
+                <span class="badge">✓ Free Forever</span>
+                <span class="badge">✓ No Registration</span>
+                <span class="badge">✓ Instant PDF Download</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Form Section -->
+            <section id="form-section" class="form-section">
+                <div class="section-header">
+                    <h2 class="section-title">Build Your Resume</h2>
+                    <p class="section-subtitle">Fill in your information below to generate your professional resume</p>
+                </div>
+
+                <form id="resumeForm" class="resume-form" novalidate>
+                    <!-- Field Selection -->
+                    <div class="form-group field-selector">
+                        <label class="form-label required">Select Your Field</label>
+                        <div class="field-options">
+                            <label class="field-option">
+                                <input type="radio" name="field" value="engineering" checked>
+                                <div class="field-card">
+                                    <span class="field-icon">⚙️</span>
+                                    <span class="field-name">Engineering</span>
+                                    <span class="field-desc">Software, Mechanical, Civil, etc.</span>
+                                </div>
+                            </label>
+                            <label class="field-option">
+                                <input type="radio" name="field" value="medical">
+                                <div class="field-card">
+                                    <span class="field-icon">⚕️</span>
+                                    <span class="field-name">Medical</span>
+                                    <span class="field-desc">Doctors, Nurses, Healthcare</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Personal Information -->
+                    <div class="form-section-divider">
+                        <h3 class="form-section-title">Personal Information</h3>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName" class="form-label required">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" class="form-input" placeholder="John Doe" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="title" class="form-label required">Professional Title</label>
+                            <input type="text" id="title" name="title" class="form-input" placeholder="e.g., Senior Software Engineer" required>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email" class="form-label required">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required>
+                            <span class="error-message"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="form-label required">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" placeholder="+1 (555) 123-4567" required>
+                            <span class="error-message"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" id="location" name="location" class="form-input" placeholder="City, State">
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedin" class="form-label">LinkedIn Profile</label>
+                            <input type="url" id="linkedin" name="linkedin" class="form-input" placeholder="linkedin.com/in/johndoe">
+                        </div>
+                    </div>
+
+                    <!-- Professional Summary -->
+                    <div class="form-section-divider">
+                        <h3 class="form-section-title">Professional Summary</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="summary" class="form-label required">About You</label>
+                        <textarea id="summary" name="summary" class="form-textarea" rows="4" placeholder="Write a brief professional summary (2-3 sentences about your experience and expertise)" required></textarea>
+                        <span class="error-message"></span>
+                        <span class="char-count">0 / 500 characters</span>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="form-section-divider">
+                        <h3 class="form-section-title">Education</h3>
+                        <button type="button" class="btn-add" id="addEducation">+ Add Education</button>
+                    </div>
+
+                    <div id="educationContainer">
+                        <div class="education-entry entry-card">
+                            <div class="entry-header">
+                                <span class="entry-number">1</span>
+                                <button type="button" class="btn-remove" onclick="removeEntry(this, 'education')">Remove</button>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label required">Degree</label>
+                                    <input type="text" name="degree[]" class="form-input" placeholder="e.g., Bachelor of Science" required>
+                                    <span class="error-message"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required">Institution</label>
+                                    <input type="text" name="institution[]" class="form-input" placeholder="University Name" required>
+                                    <span class="error-message"></span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label required">Year of Graduation</label>
+                                    <input type="text" name="graduationYear[]" class="form-input" placeholder="2020" required>
+                                    <span class="error-message"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">GPA / Grade</label>
+                                    <input type="text" name="gpa[]" class="form-input" placeholder="3.8/4.0 or First Class">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="form-section-divider">
+                        <h3 class="form-section-title">Work Experience</h3>
+                        <button type="button" class="btn-add" id="addExperience">+ Add Experience</button>
+                    </div>
+
+                    <div id="experienceContainer">
+                        <div class="experience-entry entry-card">
+                            <div class="entry-header">
+                                <span class="entry-number">1</span>
+                                <button type="button" class="btn-remove" onclick="removeEntry(this, 'experience')">Remove</button>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label required">Job Title</label>
+                                    <input type="text" name="jobTitle[]" class="form-input" placeholder="e.g., Software Engineer" required>
+                                    <span class="error-message"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required">Company</label>
+                                    <input type="text" name="company[]" class="form-input" placeholder="Company Name" required>
+                                    <span class="error-message"></span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label required">Start Date</label>
+                                    <input type="text" name="startDate[]" class="form-input" placeholder="Jan 2020" required>
+                                    <span class="error-message"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">End Date</label>
+                                    <input type="text" name="endDate[]" class="form-input" placeholder="Present or Dec 2022">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required">Responsibilities & Achievements</label>
+                                <textarea name="responsibilities[]" class="form-textarea" rows="3" placeholder="• Led development of key features&#10;• Improved performance by 40%&#10;• Mentored junior developers" required></textarea>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="form-section-divider">
+                        <h3 class="form-section-title">Skills</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills" class="form-label required">Your Skills</label>
+                        <textarea id="skills" name="skills" class="form-textarea" rows="3" placeholder="Enter skills separated by commas (e.g., JavaScript, React, Node.js, Problem Solving)" required></textarea>
+                        <span class="error-message"></span>
+                        <span class="helper-text">Separate skills with commas</span>
+                    </div>
+
+                    <!-- Certifications (Optional) -->
+                    <div class="form-section-divider">
+                        <h3 class="form-section-title">Certifications (Optional)</h3>
+                        <button type="button" class="btn-add" id="addCertification">+ Add Certification</button>
+                    </div>
+
+                    <div id="certificationContainer">
+                        <div class="certification-entry entry-card">
+                            <div class="entry-header">
+                                <span class="entry-number">1</span>
+                                <button type="button" class="btn-remove" onclick="removeEntry(this, 'certification')">Remove</button>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Certification Name</label>
+                                    <input type="text" name="certName[]" class="form-input" placeholder="e.g., AWS Certified Solutions Architect">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Issuing Organization</label>
+                                    <input type="text" name="certOrg[]" class="form-input" placeholder="e.g., Amazon Web Services">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Year Obtained</label>
+                                    <input type="text" name="certYear[]" class="form-input" placeholder="2023">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Credential ID (Optional)</label>
+                                    <input type="text" name="certId[]" class="form-input" placeholder="ABC123XYZ">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="resetForm">Reset Form</button>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-icon">✨</span>
+                            Generate Resume
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Resume Preview Section -->
+            <section id="resume-section" class="resume-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">Your Professional Resume</h2>
+                    <div class="resume-actions">
+                        <button type="button" class="btn btn-secondary" id="editResume">
+                            <span class="btn-icon">✏️</span>
+                            Edit
+                        </button>
+                        <button type="button" class="btn btn-primary" id="downloadPDF">
+                            <span class="btn-icon">📥</span>
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div id="resumePreview" class="resume-preview">
+                    <!-- Resume will be generated here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ResumeBuilder. Create professional resumes in minutes.</p>
+            <p class="footer-note">All data is processed locally in your browser. We don't store any information.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
